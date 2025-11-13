@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        margin: 0px;
+        padding: 0px;
+      }
+      body {
+        background-color: black;
+        color: white;
+      }
+      h1 {
+        text-align: center;
+        background: linear-gradient(to right, rgb(14, 19, 22), navy);
+        border: 2px solid rgb(2, 252, 252);
+        width: 500px;
+        margin: 20px auto;
+        padding: 5px;
+        border-radius: 20px;
+        box-shadow: 5px 5px 20px rgb(1, 255, 208);
+        font-size: 40px;
+      }
+      .form {
+        width: 500px;
+        margin: 0px auto;
+        border-radius: 20px;
+        padding: 30px;
+      }
+      fieldset {
+        border: 2px solid rgb(16, 207, 44);
+        padding: 20px 30px;
+        border-radius: 20px;
+        margin-bottom: 20px;
+        background: linear-gradient(to right, rgb(6, 30, 45), navy);
+        box-shadow: 5px 5px 10px rgb(1, 255, 208);
+      }
+      legend {
+        border: 2px solid green;
+        border-radius: 8px;
+        padding: 3px 15px;
+        background-color: aqua;
+        color: black;
+        font-size: 20px;
+        font-weight: 550;
+      }
+      table {
+        width: 100%;
+      }
+      td {
+        padding-bottom: 10px;
+      }
+      label {
+        color: yellow;
+      }
+      input,
+      textarea,
+      select {
+        border-radius: 8px;
+        padding: 5px;
+      }
+      input:focus,
+      select:focus,
+      textarea:focus {
+        box-shadow: 5px 5px 20px rgb(140, 255, 0);
+        background-color: rgb(171, 214, 230);
+      }
+      input[type="email"]~img{
+        display: none;
+        height: 20px;
+      }
+      input[type="email"]:invalid~.invalid{
+        display: inline;
+      }
+      input[type="email"]:valid~.valid{
+        display: inline;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Course reg. Form</h1>
+    <form class="form" action="index.html">
+      <fieldset>
+        <legend>Personal Details</legend>
+        <table>
+          <tr>
+            <td><label for="firstname">Firstname</label></td>
+            <td>
+              <input
+                required
+                type="text"
+                placeholder="Eg. Arun"
+                maxlength="18"
+                minlength="2"
+              />
+            </td>
+          </tr>
+          <tr>
+            <td><label for="Surname">Surname</label></td>
+            <td><input required type="text" placeholder="Eg. T" /></td>
+          </tr>
+          <tr>
+            <td><label for="mobilenumber">Mobile Number</label></td>
+            <td><input required type="tel" placeholder="Eg. 9424874237" /></td>
+          </tr>
+          <tr>
+            <td><label for="email">Email</label></td>
+            <td>
+              <input required type="email" placeholder="Eg. arun@gmail.com" />
+              <img class="valid" src="check.png" alt="valid">
+              <img class="invalid" src="shape.png" alt="invalid">
+            </td>
+          </tr>
+          <tr>
+            <td><label for="password">Password</label></td>
+            <td>
+              <input required type="password" placeholder="Min 5 character" />
+            </td>
+          </tr>
+          <tr>
+            <td><label for="cpass">Confirm Password</label></td>
+            <td>
+              <input required type="password" placeholder="Min 5 character" />
+            </td>
+          </tr>
+          <tr>
+            <td><label for="dob">DOB</label></td>
+            <td><input required type="date" /></td>
+          </tr>
+          <tr>
+            <td><label for="gender">Gender</label></td>
+            <td>
+              <input name="gender" type="radio" value="male" />
+              <label>Male</label>
+              <input name="gender" type="radio" value="Female" />
+              <label>Female</label>
+              <input name="gender" type="radio" value="Others" />
+              <label>Others</label>
+            </td>
+          </tr>
+          <tr>
+            <td><label for="country">Select country</label></td>
+            <td>
+              <select>
+                <option>---Select country---</option>
+                <option value="India">India</option>
+                <option value="usa">USA</option>
+                <option value="uae">UAE</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td><label for="upload">Upload Picture</label></td>
+            <td><input required type="file" /></td>
+          </tr>
+        </table>
+        <input type="reset" />
+      </fieldset>
+      <fieldset>
+        <legend>Course Details</legend>
+        <table>
+          <tr>
+            <td><label for="course">Select Course</label></td>
+            <td>
+              <select>
+                <option>---Select course---</option>
+                <option>Python fullstack</option>
+                <option>Java fullstack</option>
+                <option>Data analytics</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td><label for="mode">Delivary mode</label></td>
+            <td>
+              <input name="mode" type="checkbox" />
+              <label for="online">Online</label>
+              <input name="mode" type="checkbox" />
+              <label for="offline">Offline</label>
+            </td>
+          </tr>
+          <tr>
+            <td><label for="comments">Comments</label></td>
+            <td>
+              <textarea
+                style="resize: none"
+                rows="4"
+                cols="30"
+                name="textarea"
+              ></textarea>
+            </td>
+          </tr>
+        </table>
+
+        <input type="submit" />
+      </fieldset>
+    </form>
+  </body>
+</html>
